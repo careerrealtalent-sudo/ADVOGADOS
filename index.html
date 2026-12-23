@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompts jurídicos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <div class="miolo">
+      <a class="marca" href="#prompts">Prompts jurídicos</a>
+      <nav aria-label="Principal">
+        <a href="#prompts">Prompts</a>
+        <a href="#como-usar">Como usar</a>
+        <a href="#cuidados">Cuidados</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="miolo">
+    <section id="prompts">
+      <div class="topo">
+        <h1>Os prompts</h1>
+        <div class="campo">
+          <label for="busca">Buscar</label>
+          <input id="busca" type="search" placeholder="Ex.: inicial, prazo, WhatsApp" autocomplete="off">
+        </div>
+      </div>
+      <div id="filtros" role="group" aria-label="Categorias"></div>
+      <div id="lista"></div>
+    </section>
+
+    <section id="como-usar">
+      <h2>Como usar</h2>
+      <ol>
+        <li>Ache o prompt pela busca ou pela categoria e junte o que está em “Tenha em mãos”.</li>
+        <li>Clique em “Copiar prompt”, cole na sua ferramenta de IA e troque cada [PREENCHER].</li>
+        <li>Responda às perguntas da IA e revise tudo antes de usar.</li>
+      </ol>
+    </section>
+
+    <section id="cuidados">
+      <h2>Cuidados</h2>
+      <ul>
+        <li><strong>LGPD:</strong> não cole nomes, documentos ou dados de clientes sem necessidade. Prefira “Cliente A”.</li>
+        <li><strong>Citações:</strong> confira toda lei, súmula e julgado na fonte oficial. A IA pode inventar.</li>
+        <li><strong>Prazos:</strong> a contagem da IA não vale como definitiva. Confira no tribunal.</li>
+        <li><strong>Publicidade:</strong> todo conteúdo divulgado deve seguir as regras da OAB.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="prompts.js"></script>
+  <script src="busca.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
