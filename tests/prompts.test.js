@@ -28,3 +28,16 @@ test('regras', () => {
     if (p.categoria === 'Prazos e intimações') assert.match(p.texto, /confira/i, p.id);
   }
 });
+
+const texto = id => PROMPTS.find(p => p.id === id).texto;
+
+test('contestação: impugnação específica e reconvenção', () => {
+  assert.match(texto('contestacao'), /art\. 341 do CPC/);
+  assert.match(texto('contestacao'), /reconvenção/);
+  assert.doesNotMatch(texto('contestacao'), /depende de prova/);
+});
+
+test('petição inicial: audiência de conciliação e tutela de urgência', () => {
+  assert.match(texto('peticao-inicial'), /audiência de conciliação ou mediação/);
+  assert.match(texto('peticao-inicial'), /tutela de urgência/);
+});

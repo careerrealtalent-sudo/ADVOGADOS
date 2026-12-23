@@ -32,7 +32,8 @@ function item(p) {
     el('summary', {}, el('span', { class: 'titulo' }, p.titulo), el('span', { class: 'descricao' }, p.descricao)),
     el('div', { class: 'corpo' },
       el('div', {}, el('h4', {}, 'Tenha em mãos'), el('ul', {}, ...p.emMaos.map(i => el('li', {}, i)))),
-      botao, detalhe));
+      el('div', { class: 'acao' }, botao, el('p', {}, 'Antes de colar, retire dados que identifiquem o cliente.')),
+      detalhe));
 }
 
 function desenhar() {

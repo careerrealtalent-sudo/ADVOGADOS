@@ -58,3 +58,18 @@ test('cabe em 360 px', async t => {
   await page.click('#lista .texto summary >> nth=0');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 360);
 });
+
+test('cuidados tratam de sigilo e consentimento', async t => {
+  const { page } = await abrir(t);
+  const texto = await page.textContent('#cuidados');
+  assert.match(texto, /sigilo profissional/i);
+  assert.match(texto, /consentimento/i);
+  assert.match(texto, /treinamento/i);
+});
+
+test('aviso de dados junto do botão de copiar', async t => {
+  const { page } = await abrir(t);
+  await page.click('#lista summary >> nth=0');
+  assert.ok(await page.locator('#lista .prompt >> nth=0').getByText('Antes de colar').isVisible());
+  assert.match(await page.textContent('#como-usar'), /identifique o cliente/);
+});
